@@ -98,7 +98,7 @@ services:
   # Observability (profile "obs"): metrics, logs, dashboards and steady background traffic
   # ---------------------------------------------------------------------------------------
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     profiles: ["obs"]
     restart: unless-stopped
     command:
@@ -115,7 +115,7 @@ services:
     cpus: 0.5
 
   loki:
-    image: grafana/loki:3.7.9
+    image: grafana/loki:3.7.11
     profiles: ["obs"]
     restart: unless-stopped
     command: ["-config.file=/etc/loki/loki.yaml"]
@@ -128,7 +128,7 @@ services:
     cpus: 0.5
 
   alloy:
-    image: grafana/alloy:v1.21.3
+    image: grafana/alloy:v1.23.0
     profiles: ["obs"]
     restart: unless-stopped
     command:
@@ -147,7 +147,7 @@ services:
       - loki
 
   grafana:
-    image: grafana/grafana:13.3.1
+    image: grafana/grafana:13.4.0
     profiles: ["obs"]
     restart: unless-stopped
     environment:
