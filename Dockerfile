@@ -1,7 +1,7 @@
 # Centinela image: the incident collector and the AI agent (same code, two commands).
 # Build from the repository root:  docker build -t centinela-agent:dev .
 
-FROM ghcr.io/astral-sh/uv:0.13 AS uv
+FROM ghcr.io/astral-sh/uv:0.14 AS uv
 
 # ---- build stage ----------------------------------------------------------------------
 FROM python:3.15-slim AS build
